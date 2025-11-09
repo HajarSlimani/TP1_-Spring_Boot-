@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Categories</title>
+</head>
+<body>
+    <h1> Liste des Categories</h1>
+
+    <table border="1" style="width:60%; margin:auto; border-collapse:collapse; ">
+    <tr style="background-color:green; color:white;">
+        <th>Nom</th>
+        <th>Description</th>
+    </tr>
+    <tr th:each="c : ${categories}">
+        <td th:text="${c.nom}" style="padding:8px;"></td>
+        <td th:text="${c.description}" style="padding:8px;"></td>
+    </tr>
+</table>
+</body>
+</html>

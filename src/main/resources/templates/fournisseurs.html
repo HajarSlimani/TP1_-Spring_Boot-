@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Fournisseurs</title>
+</head>
+<body>
+    <h1> Liste des Fournisseurs</h1>
+
+ <table border="1" style="width:70%; margin:auto; border-collapse:collapse; ">
+    <tr style="background-color:green; color:white;">
+        <th>Nom</th>
+        <th>Contact</th>
+        <th>Adresse</th>
+    </tr>
+    <tr th:each="f : ${fournisseurs}">
+    	<td th:text="${f.nom}" style="padding:8px;"></td>
+        <td th:text="${f.contact}" style="padding:8px;"></td>
+        <td th:text="${f.adresse}" style="padding:8px;"></td>
+    </tr>
+</table>
+</body>
+</html>

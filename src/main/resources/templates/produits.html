@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Produits</title>
+</head>
+<body>
+    <h1> Liste des Produits</h1>
+
+    <!--div th:each="p : ${produits}">
+        <h2 th:text="${p.nom}"></h2>
+        <p><strong>Description :</strong> <span th:text="${p.description}"></span></p>
+        <p><strong>Prix :</strong> <span th:text="${p.prix}"></span> DH</p>
+        <p><strong>Catégorie :</strong> <span th:text="${p.categorie.nom}"></span></p>
+        <p><strong>Fournisseur :</strong> <span th:text="${p.fournisseur.nom}"></span></p>
+    </div>-->
+        <table border="1" style="width:80%; margin:auto; border-collapse:collapse; ">
+    <tr style="background-color:green; color:white;">
+        <th>Nom</th>
+        <th>Description</th>
+        <th>Prix</th>
+        <th>Categorie</th>
+        <th>Fournisseur</th>
+    </tr>
+    <tr th:each="p : ${produits}">
+        <td th:text="${p.nom}" style="padding:8px;"></td>
+        <td th:text="${p.description}" style="padding:8px;"></td>
+        <td th:text="${p.prix} + ' DH'" style="padding:8px;"></td>
+        <td th:text="${p.categorie.nom}" style="padding:8px;"></td>
+        <td th:text="${p.fournisseur.nom}" style="padding:8px;"></td>
+    </tr>
+</table>
+
+</body>
+</html>
